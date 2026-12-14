@@ -1,0 +1,112 @@
+id = "betterclouds"
+name = "Better Clouds (Unofficial)"
+version = "0.1.0"
+description = "Beautiful clouds in touch with the vanilla style."
+authors = ["sivorytks"]
+license = "MPL-2.0"
+credits = "Port of Better Clouds by Qendolin, orangishcat (MPL-2.0, https://modrinth.com/mod/better-clouds), started with Hopper. Not affiliated with Better Clouds."
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+# The Horizon build this project targets: Nightly 2026-12-06 (11cd443).
+[native]
+game = "26.3"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+# Captures the frame's sky, weather, time, fog and camera state (AtmosphericFogEnvironmentMixin, CloudinessProvider, EffectTintProvider).
+[[native.mixin]]
+id = "frame_fog"
+target = "horizon_client::game::render_tick::Game<'_>::frame_fog"
+kind = "RETURN"
+helper = "src/mixins/frame_fog.rs"
+bindings = [
+    { name = "fog", ty = "FogData", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "camera", ty = "glam::DVec3", value = "camera" },
+    { name = "sky", ty = "&horizon_client::environment::Sky", value = "sky" },
+]
+
+# Hides vanilla clouds (classic and Improved Transparency) for the frame by setting the cloud option to off.
+[[native.mixin]]
+id = "suppress_clouds"
+target = "horizon_client::game::native_custom_geometry::Game<'_>::fill_world_geometry"
+kind = "HEAD"
+helper = "src/mixins/suppress_clouds.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "title", ty = "bool", value = "title" },
+]
+
+# Puts the player's cloud option back after the frame.
+[[native.mixin]]
+id = "restore_clouds"
+target = "horizon_client::game::Game<'_>::render_frame"
+kind = "RETURN"
+helper = "src/mixins/restore_clouds.rs"
+bindings = [
+    { name = "result", ty = "Result<bool>", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+# Asks the renderer to keep the world depth for the cloud pass.
+[[native.mixin]]
+id = "render_needs"
+target = "horizon_mod_render::render::render_needs"
+kind = "HEAD"
+helper = "src/mixins/render_needs.rs"
+bindings = [{ name = "needs", ty = "&mut RenderNeeds", value = "needs" }]
+
+# Draws the clouds into the finished world picture.
+[[native.mixin]]
+id = "world_drawn"
+target = "horizon_mod_render::render::world_drawn"
+kind = "HEAD"
+helper = "src/mixins/world_drawn.rs"
+bindings = [{ name = "world", ty = "&mut WorldDrawn<'_>", value = "world" }]
+
+# Opens Better Clouds' custom settings screen when Config is clicked in Options > Mods.
+[[native.mixin]]
+id = "open_config"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+helper = "src/mixins/open_config.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "index", ty = "usize", value = "i" },
+]
+
+# Pauses single-player worlds while Better Clouds' settings screen is open, matching upstream Screen.isPauseScreen().
+[[native.mixin]]
+id = "pause_config"
+target = "horizon_client::game::pointer_capture::Game<'_>::pauses_game"
+kind = "RETURN"
+helper = "src/mixins/pause_config.rs"
+bindings = [
+    { name = "paused", ty = "bool", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+# Keeps the hidden vanilla Options screen from receiving keys while Better Clouds' Title Screen overlay is open.
+[[native.mixin]]
+id = "guard_options_key"
+target = "horizon_client::game::options::Game<'_>::options_key"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/guard_options_key.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "key", ty = "KeyCode", value = "key" },
+]
+
+# Attaches icon.png to Better Clouds' entry in Options > Mods.
+[[native.mixin]]
+id = "mod_icon"
+target = "horizon_client::game::native_hooks::Game<'_>::list_native_mods"
+kind = "RETURN"
+helper = "src/mixins/mod_icon.rs"
+bindings = [
+    { name = "original", ty = "()", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
