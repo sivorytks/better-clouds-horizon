@@ -9,11 +9,11 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 
-# The Horizon build this project targets: Nightly 2026-12-06 (11cd443).
+# The Horizon build this project targets: Nightly 2026-12-28 (a397cae).
 [native]
-game = "26.3"
-horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
-mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+game = "26.4.1"
+horizon = "a397caeaceaf33013856fcc42e439022effa5edb"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Captures the frame's sky, weather, time, fog and camera state (AtmosphericFogEnvironmentMixin, CloudinessProvider, EffectTintProvider).
 [[native.mixin]]
@@ -65,6 +65,14 @@ target = "horizon_mod_render::render::world_drawn"
 kind = "HEAD"
 helper = "src/mixins/world_drawn.rs"
 bindings = [{ name = "world", ty = "&mut WorldDrawn<'_>", value = "world" }]
+
+# Draws the clouds in the world pass, where the vanilla clouds would (Improved Transparency off).
+[[native.mixin]]
+id = "world_clouds"
+target = "horizon_mod_render::render::world_clouds"
+kind = "HEAD"
+helper = "src/mixins/world_clouds.rs"
+bindings = [{ name = "world", ty = "&mut WorldClouds<'_, '_>", value = "clouds" }]
 
 # Opens Better Clouds' custom settings screen when Config is clicked in Options > Mods.
 [[native.mixin]]

@@ -264,6 +264,13 @@ pub fn begin_takeover(original_clouds: String) {
     s.in_world = true;
 }
 
+/// Better Clouds draws this frame through `world_clouds`, with the vanilla option left on.
+pub fn begin_in_pass() {
+    let mut s = state();
+    s.active = true;
+    s.in_world = true;
+}
+
 /// Better Clouds leaves this frame to the vanilla renderer.
 pub fn mark_inactive() {
     state().active = false;
@@ -298,7 +305,7 @@ pub fn take_saved_clouds() -> Option<String> {
 /// The renderer is asked to keep the world's depth when clouds will draw this frame.
 pub fn wants_world_depth() -> bool {
     let s = state();
-    s.config.enabled && !s.render_failed && s.active
+    s.config.enabled && !s.render_failed && s.active && s.frame.improved_transparency
 }
 
 /// True once, for an informational startup log message.

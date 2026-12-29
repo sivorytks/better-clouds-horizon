@@ -3,7 +3,7 @@ fn world_drawn(world: &mut WorldDrawn<'_>) {
     //   1. Depth pass into offscreen D32F (reverse-Z, GreaterEqual, no color writes)
     //   2. Color pass into offscreen RGBA16F (no depth test, translucent accumulation)
     //   3. Fullscreen composite into world.color_view (premultiplied alpha, reverse-Z depth check)
-    let linear_output = world.color_format.is_srgb()
+    let linear_output = world.color_format.has_srgb_suffix()
         || matches!(
             world.color_format,
             wgpu::TextureFormat::Rgba16Float | wgpu::TextureFormat::Rgba32Float
@@ -18,6 +18,9 @@ fn world_drawn(world: &mut WorldDrawn<'_>) {
     ) else {
         return;
     };
+    if !prepared.improved_transparency {
+        return;
+    }
 
     struct CloudGpu {
         color_format: wgpu::TextureFormat,
@@ -70,6 +73,7 @@ fn world_drawn(world: &mut WorldDrawn<'_>) {
             format: wgpu::TextureFormat::Rgba16Float,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let color_view = color_tex.create_view(&Default::default());
         let depth_tex = dev.create_texture(&wgpu::TextureDescriptor {
@@ -81,6 +85,7 @@ fn world_drawn(world: &mut WorldDrawn<'_>) {
             format: wgpu::TextureFormat::Depth32Float,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let depth_view = depth_tex.create_view(&Default::default());
         (color_tex, color_view, depth_tex, depth_view)
@@ -116,6 +121,7 @@ fn world_drawn(world: &mut WorldDrawn<'_>) {
                     format: wgpu::TextureFormat::Rgba8Unorm,
                     usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
                     view_formats: &[],
+                    texture_binding_view_dimension: None,
                 });
                 queue.write_texture(
                     tex.as_image_copy(),
