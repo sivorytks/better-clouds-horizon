@@ -9,10 +9,10 @@ api = "0.2"
 side = "client"
 capabilities = ["registries"]
 
-# The Horizon build this project targets: Nightly 2026-12-28 (a397cae).
+# The Horizon build this project targets: Nightly 2027-01-01 (0632bb9).
 [native]
 game = "26.4.1"
-horizon = "a397caeaceaf33013856fcc42e439022effa5edb"
+horizon = "0632bb989214233e82dcd837950a521c15d97d02"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # Captures the frame's sky, weather, time, fog and camera state (AtmosphericFogEnvironmentMixin, CloudinessProvider, EffectTintProvider).
@@ -42,7 +42,7 @@ bindings = [
 # Puts the player's cloud option back after the frame.
 [[native.mixin]]
 id = "restore_clouds"
-target = "horizon_client::game::Game<'_>::render_frame"
+target = "horizon_client::game::game_render_frame::Game<'_>::render_frame"
 kind = "RETURN"
 helper = "src/mixins/restore_clouds.rs"
 bindings = [

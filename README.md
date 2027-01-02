@@ -17,7 +17,7 @@ It replaces the vanilla clouds with soft volumetric ones that stay in the vanill
 
 ## Install
 
-Needs Horizon **Nightly 2026-12-28 (`a397cae`)**. This is a native mod, so it works on that exact build only.
+Needs Horizon **Nightly 2027-01-01 (`0632bb9`)**. This is a native mod, so it works on that exact build only.
 
 1. Download `betterclouds.hmod` from the latest release.
 2. Put it in your profile's `horizon-native-mods/` folder and turn the mod on in Horizon Launcher.
