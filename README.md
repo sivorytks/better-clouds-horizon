@@ -17,7 +17,7 @@ It replaces the vanilla clouds with soft volumetric ones that stay in the vanill
 
 ## Install
 
-Needs Horizon **Nightly 2026-12-06 (`11cd443`)**. This is a native mod, so it works on that exact build only.
+Needs Horizon **Nightly 2027-01-01 (`0632bb9`)**. This is a native mod, so it works on that exact build only.
 
 1. Download `betterclouds.hmod` from the latest release.
 2. Put it in your profile's `horizon-native-mods/` folder and turn the mod on in Horizon Launcher.
@@ -28,9 +28,9 @@ The cloud distance follows the game's **Cloud Distance** video setting.
 
 ## Known limitations
 
-- **Glass and water seen from below the clouds look wrong.** Horizon `11cd443` only lets a mod draw after
-  translucent blocks. With Improved Transparency on, clouds show in front of glass, water and rain;
-  with it off, clouds behind glass or water are cut out. From above the clouds it looks right.
+- **With Improved Transparency on, clouds show in front of glass, water and rain.** Horizon only lets a mod
+  draw after translucent blocks there. With it off, the clouds draw in the world pass, where the vanilla
+  clouds do, and glass, water and rain look right.
 - **With an Iris shader pack the mod steps aside** and you get the pack's own clouds.
 - Not compared side by side with the original in game. The noise and cloud placement maths are covered
   by unit tests against values from the original.

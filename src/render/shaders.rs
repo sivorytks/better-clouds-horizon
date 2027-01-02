@@ -9,3 +9,7 @@ pub const CLOUDS_WGSL: &str = include_str!("../../assets/betterclouds/shaders/cl
 /// Fullscreen triangle composite shader (`assets/betterclouds/shaders/cloud_composite.wgsl`).
 pub const CLOUD_COMPOSITE_WGSL: &str =
     include_str!("../../assets/betterclouds/shaders/cloud_composite.wgsl");
+
+/// The composite for the open world pass, which tests the cloud's depth itself.
+pub const CLOUD_COMPOSITE_IN_PASS_WGSL: &str =
+    include_str!("../../assets/betterclouds/shaders/cloud_composite_in_pass.wgsl");
